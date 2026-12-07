@@ -560,7 +560,6 @@ function populate() {
 $("familySel").addEventListener("change", (e) => { familyKey = e.target.value; rebuildTala(); });
 $("jaathiSel").addEventListener("change", (e) => { jaathiKey = e.target.value; rebuildTala(); });
 $("bpm").addEventListener("input", (e) => { bpm = +e.target.value; $("bpmVal").textContent = bpm; });
-$("gati").addEventListener("change", (e) => { gati = +e.target.value; });
 $("droneToggle").addEventListener("change", (e) => {
   droneOn = e.target.checked;
   if (droneOn) { ensureCtx(); startDrone(); } else stopDrone();

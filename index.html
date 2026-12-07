@@ -4,7 +4,7 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Tala Lab — carnatic metronome</title>
-    <meta name="description" content="A carnatic metronome with all 35 talas: angas, jaathis, tanpura drone, gati subdivisions. In-browser, free." />
+    <meta name="description" content="A carnatic metronome with all 35 talas: angas, jaathis and a tanpura drone. In-browser, free." />
     <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%232563EB'/><text x='50' y='72' font-size='48' text-anchor='middle' fill='%23fff' font-family='monospace'>Ta</text></svg>" />
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -71,24 +71,30 @@
         }
 
         @media (max-width: 640px) {
-            body { padding: 18px 10px 50px; }
+            body { padding: 18px 10px 96px; }
             .panel { padding: 14px; }
             .lab { gap: 12px; margin-top: 18px; }
-            .hero h1 { font-size: 27px; }
-            .hand-panel { padding: 8px 10px; min-height: 100px; gap: 10px; }
-            .hand-anga { font-size: 17px; }
-            .hand-svg-wrap { width: 110px; }
+            header h1 { font-size: 27px; }
+            /* start/stop always within thumb reach, not buried under the controls */
+            #playBtn { position: fixed; left: 12px; right: 12px; bottom: 12px; z-index: 20;
+                       width: auto; box-shadow: 0 3px 14px rgba(0, 0, 0, 0.28); }
+            .hint-spacebar { display: none; }
+            /* the hand is the hero: stack it under the gesture text and give it room */
+            .hand-panel { flex-direction: column; align-items: stretch; padding: 10px 12px;
+                          gap: 8px; min-height: 0; }
+            .hand-left { min-width: 0; flex-direction: row; align-items: baseline;
+                         justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+            .hand-svg-wrap { width: min(100%, 230px); margin: 0 auto; }
             .akshara { width: 27px; height: 27px; font-size: 10.5px; }
             .anga { padding: 8px 9px; min-width: 60px; }
             .tala-name { font-size: 18px; }
-            .beat-group { flex-wrap: wrap; }
         }
         .anga { border: 2px solid var(--ink); border-radius: 12px; padding: 10px 12px; background: var(--paper); min-width: 74px; box-shadow: 3px 3px 0 var(--ink); }
         .anga-l { background: var(--elec-soft); }
         .anga-d { background: var(--butter); }
         .anga-a { background: var(--sage-soft); }
         .anga-label { font-family: "JetBrains Mono", monospace; font-size: 10px; color: var(--soft); margin-bottom: 6px; }
-        .dots { display: flex; gap: 6px; }
+        .dots { display: flex; gap: 6px; flex-wrap: wrap; }
         .akshara {
             width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center;
             border: 2px solid var(--ink); background: #fff; font-family: "JetBrains Mono", monospace;
@@ -115,7 +121,7 @@
             <h1>Tala Lab</h1>
             <p class="sub">
                 A carnatic metronome with the real thing: all 35 talas built from their angas
-                (laghu, drutham, anudhrutham), a tanpura-style Sa-Pa drone, and gati subdivisions.
+                (laghu, drutham, anudhrutham) and a tanpura-style Sa-Pa drone.
                 In your browser, free.
             </p>
             <div class="badge-row">
@@ -141,14 +147,6 @@
                     <input type="range" id="bpm" min="40" max="240" value="80" />
                 </div>
                 <div class="ctl">
-                    <label>gati (swaras per akshara)</label>
-                    <select id="gati">
-                        <option value="1" selected>1 — one click per akshara</option>
-                        <option value="2">2 — two swaras</option>
-                        <option value="4">4 — four swaras</option>
-                    </select>
-                </div>
-                <div class="ctl">
                     <label>drone (Sa-Pa tanpura)</label>
                     <div class="toggle">
                         <input type="checkbox" id="droneToggle" />
@@ -161,7 +159,7 @@
                     <input type="range" id="volume" min="0" max="100" value="50" />
                 </div>
                 <button class="btn primary" id="playBtn">▶ start</button>
-                <p class="ctl" style="margin-top:10px; font-size:11px; color:var(--faint);">spacebar starts and stops</p>
+                <p class="ctl hint-spacebar" style="margin-top:10px; font-size:11px; color:var(--faint);">spacebar starts and stops</p>
             </div>
 
             <div class="stack" style="display:flex; flex-direction:column; gap:16px;">

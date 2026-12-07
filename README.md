@@ -14,7 +14,6 @@ No samples, no libraries, no backend.
   drutham, each akshara lighting up in sequence
 - **Tanpura drone** — a synthesized Sa-Pa drone (two detuned oscillator pairs), pick your
   adharashadja from the dropdown
-- **Gati subdivisions** — 1, 2 or 4 swaras per akshara
 - **Tempo** 40–240 bpm, spacebar start/stop, volume control
 
 ## The default tala
